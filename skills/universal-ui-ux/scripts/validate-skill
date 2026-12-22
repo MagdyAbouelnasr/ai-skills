@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+/**
+ * Validates the Universal UI/UX Design Engineering skill structure, frontmatter,
+ * referenced files, JSON schemas, source registry entries, and automated tests.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const skillRoot = path.resolve(__dirname, '..');
+
+const errors = [];
+const warnings = [];
+
+function requireFile(rel) {
+  const full = path.join(skillRoot, rel);
+  if (!fs.existsSync(full)) {
+    errors.push(`Missing required file: ${rel}`);
+    return null;
+  }
+  return fs.readFileSync(full, 'utf8');
+}
+
+// 1. Core metadata files
+const skillMd = requireFile('SKILL.md');
+requireFile('AGENTS.md');
+requireFile('README.md');
+requireFile('CHANGELOG.md');
+requireFile('LICENSE');
+const version = requireFile('VERSION')?.trim();
+if (version && !/^\d+\.\d+\.\d+$/.test(version)) {
+  errors.push(`VERSION is not valid SemVer: "${version}"`);
+}
+
+// 2. Concise SKILL.md & YAML frontmatter check
+if (skillMd) {
+  const lines = skillMd.split('\n');
+  if (!skillMd.startsWith('---\n')) errors.push('SKILL.md missing YAML frontmatter start');
+  if (!/^name:\s*universal-ui-ux\s*$/m.test(skillMd)) errors.push('SKILL.md missing name: universal-ui-ux');
+  if (!/^description:\s*.+/m.test(skillMd)) errors.push('SKILL.md missing description frontmatter');
+  if (lines.length > 220) {
+    warnings.push(`SKILL.md has ${lines.length} lines (keep concise <= 220 lines for progressive loading)`);
+  }
+
+  // Check every backtick-referenced relative path in SKILL.md exists
+  const pathRefs = skillMd.matchAll(/`((?:references|frameworks|profiles|workflows|checklists|templates|sources|integrations|tests)\/[a-zA-Z0-9._/-]+)`/g);
+  for (const match of pathRefs) {
+    const target = match[1];
+    if (target.includes('*') || target.includes('<')) continue;
+    const full = path.join(skillRoot, target);
+    if (!fs.existsSync(full)) {
+      errors.push(`Broken path reference in SKILL.md: ${target}`);
+    }
+  }
+}
+
+// 3. Required directories & file counts
+const requiredDirs = [
+  ['sources', 3],
+  ['references', 15],
+  ['frameworks', 7],
+  ['profiles', 7],
+  ['workflows', 8],
+  ['checklists', 6],
+  ['templates', 4],
+  ['integrations', 5],
+  ['scripts', 4],
+];
+
+for (const [dir, minCount] of requiredDirs) {
+  const full = path.join(skillRoot, dir);
+  if (!fs.existsSync(full)) {
+    errors.push(`Missing directory: ${dir}`);
+    continue;
+  }
+  const files = fs.readdirSync(full).filter((f) => !f.startsWith('.'));
+  if (files.length < minCount) {
+    errors.push(`Directory ${dir}/ has ${files.length} files (expected >= ${minCount})`);
+  }
+}
+
+// 4. Validate JSON artifacts
+for (const jsonRel of [
+  'templates/design-tokens.json',
+  'tests/visual-regression/viewport-matrix.json',
+  'tests/skill-evaluations/benchmarks.json',
+]) {
+  const raw = requireFile(jsonRel);
+  if (raw) {
+    try {
+      JSON.parse(raw);
+    } catch (err) {
+      errors.push(`Invalid JSON in ${jsonRel}: ${err.message}`);
+    }
+  }
+}
+
+// 5. Validate source registry basic structure
+const registry = requireFile('sources/registry.yaml');
+if (registry) {
+  const entries = registry.split(/\n  - id:\s*/).slice(1);
+  if (entries.length < 20) {
+    errors.push(`sources/registry.yaml has only ${entries.length} sources (expected >= 20)`);
+  }
+  for (const block of entries) {
+    const id = block.split('\n')[0].trim();
+    for (const field of ['url:', 'category:', 'authority:', 'license:', 'last_checked:', 'confidence:', 'deprecation_status:']) {
+      if (!block.includes(field)) {
+        errors.push(`Registry entry "${id}" missing field ${field}`);
+      }
+    }
+  }
+}
+
+// 6. Run automated accessibility & token contrast tests
+try {
+  const out = execFileSync(process.execPath, [path.join(skillRoot, 'tests/accessibility/a11y-rules.test.mjs')], {
+    encoding: 'utf8',
+  });
+  process.stdout.write(out);
+} catch (err) {
+  errors.push(`Accessibility/token test failed: ${err.stderr || err.message}`);
+}
+
+if (warnings.length) {
+  console.log('\nWARNINGS:');
+  for (const w of warnings) console.log(`  - ${w}`);
+}
+
+if (errors.length) {
+  console.error('\nVALIDATION FAILED:');
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+console.log(`\nOK: universal-ui-ux v${version} passed all structural, link, registry, and token contrast checks.`);

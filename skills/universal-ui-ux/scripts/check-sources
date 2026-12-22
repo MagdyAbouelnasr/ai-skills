@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+/**
+ * Read-only upstream source monitor for sources/registry.yaml.
+ * Uses GitHub REST API for github-api sources and polite HTTP HEAD requests for web docs.
+ * Respects manual-review/paywalled flags; NEVER executes external content or bypasses paywalls.
+ *
+ * Flags:
+ *   --limit <n>     Check at most N automated sources (useful for quick local smoke tests)
+ *   --write-report  Write machine-readable JSON snapshot to sources/.cache/last-check.json
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const skillRoot = path.resolve(__dirname, '..');
+const registryPath = path.join(skillRoot, 'sources/registry.yaml');
+
+const args = process.argv.slice(2);
+const limitIdx = args.indexOf('--limit');
+const limit = limitIdx !== -1 ? parseInt(args[limitIdx + 1], 10) : Infinity;
+const writeReport = args.includes('--write-report');
+
+function parseRegistry(yamlText) {
+  const blocks = yamlText.split(/\n  - id:\s*/).slice(1);
+  return blocks.map((block) => {
+    const lines = block.split('\n');
+    const obj = { id: lines[0].trim() };
+    for (const line of lines.slice(1)) {
+      const m = line.match(/^\s{4}([a-z_]+):\s*(.+)$/);
+      if (m) obj[m[1]] = m[2].trim().replace(/^["']|["']$/g, '');
+    }
+    return obj;
+  });
+}
+
+const sources = parseRegistry(fs.readFileSync(registryPath, 'utf8'));
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+const results = [];
+let checkedAutomated = 0;
+
+for (const src of sources) {
+  if (src.monitor_mode === 'manual-review') {
+    results.push({ id: src.id, mode: 'manual-review', status: 'MANUAL_REVIEW_REQUIRED', url: src.url });
+    continue;
+  }
+
+  if (checkedAutomated >= limit) {
+    results.push({ id: src.id, mode: src.monitor_mode, status: 'SKIPPED_BY_LIMIT', url: src.url });
+    continue;
+  }
+  checkedAutomated++;
+
+  try {
+    if (src.monitor_mode === 'github-api' && src.github_repo) {
+      const headers = { 'User-Agent': 'universal-ui-ux-source-monitor/1.0', Accept: 'application/vnd.github+json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch(`https://api.github.com/repos/${src.github_repo}`, {
+        headers,
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!res.ok) {
+        results.push({ id: src.id, mode: 'github-api', status: `HTTP_${res.status}`, url: src.url });
+      } else {
+        const data = await res.json();
+        results.push({
+          id: src.id,
+          mode: 'github-api',
+          status: data.archived ? 'ARCHIVED_WARNING' : 'OK',
+          stars: data.stargazers_count,
+          forks: data.forks_count,
+          pushed_at: data.pushed_at,
+          archived: data.archived,
+        });
+      }
+    } else {
+      const res = await fetch(src.url, {
+        method: 'HEAD',
+        redirect: 'follow',
+        headers: { 'User-Agent': 'universal-ui-ux-source-monitor/1.0' },
+        signal: AbortSignal.timeout(10_000),
+      });
+      results.push({
+        id: src.id,
+        mode: 'http-head',
+        status: res.ok ? 'OK' : `HTTP_${res.status}`,
+        last_modified: res.headers.get('last-modified') || 'unknown',
+        etag: res.headers.get('etag') || 'none',
+      });
+    }
+  } catch (err) {
+    results.push({ id: src.id, mode: src.monitor_mode, status: 'FETCH_ERROR', error: err.message });
+  }
+}
+
+const summary = {
+  checked_at: new Date().toISOString(),
+  total_sources: sources.length,
+  ok: results.filter((r) => r.status === 'OK').length,
+  manual_review: results.filter((r) => r.status === 'MANUAL_REVIEW_REQUIRED').length,
+  warnings_or_errors: results.filter((r) => !['OK', 'MANUAL_REVIEW_REQUIRED', 'SKIPPED_BY_LIMIT'].includes(r.status)).length,
+  results,
+};
+
+if (writeReport) {
+  const cacheDir = path.join(skillRoot, 'sources/.cache');
+  fs.mkdirSync(cacheDir, { recursive: true });
+  fs.writeFileSync(path.join(cacheDir, 'last-check.json'), JSON.stringify(summary, null, 2));
+}
+
+console.log(JSON.stringify(summary, null, 2));

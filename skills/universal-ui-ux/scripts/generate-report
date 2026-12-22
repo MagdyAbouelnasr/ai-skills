@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+/**
+ * Prints a concise inventory & health report of the Universal UI/UX Design Engineering skill.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const skillRoot = path.resolve(__dirname, '..');
+
+const version = fs.readFileSync(path.join(skillRoot, 'VERSION'), 'utf8').trim();
+const skillLines = fs.readFileSync(path.join(skillRoot, 'SKILL.md'), 'utf8').split('\n').length;
+const registry = fs.readFileSync(path.join(skillRoot, 'sources/registry.yaml'), 'utf8');
+const sourceCount = registry.split(/\n  - id:\s*/).slice(1).length;
+
+const sections = ['sources', 'references', 'frameworks', 'profiles', 'workflows', 'checklists', 'templates', 'integrations', 'scripts'];
+const counts = {};
+for (const dir of sections) {
+  const full = path.join(skillRoot, dir);
+  counts[dir] = fs.existsSync(full) ? fs.readdirSync(full).filter((f) => !f.startsWith('.')).length : 0;
+}
+
+const report = {
+  skill: 'universal-ui-ux',
+  version,
+  skill_md_lines: skillLines,
+  registered_sources: sourceCount,
+  module_counts: counts,
+  generated_at: new Date().toISOString(),
+};
+
+console.log(JSON.stringify(report, null, 2));

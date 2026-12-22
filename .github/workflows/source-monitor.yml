@@ -1,0 +1,71 @@
+name: UI/UX Source Monitor & Maintenance
+
+on:
+  schedule:
+    # Weekly source link, release, and deprecation check (Mondays 07:00 UTC)
+    - cron: '0 7 * * 1'
+    # Monthly emerging-practices research review (1st of month 08:00 UTC)
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode (weekly-check | monthly-research | quarterly-review)'
+        required: true
+        default: 'weekly-check'
+        type: choice
+        options:
+          - weekly-check
+          - monthly-research
+          - quarterly-review
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  monitor-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate skill structure and automated tests
+        run: ./skills/universal-ui-ux/scripts/validate-skill
+
+      - name: Check registered upstream sources (read-only metadata)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./skills/universal-ui-ux/scripts/check-sources --write-report
+
+      - name: Generate research update proposal (monthly / quarterly)
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '0 8 1 * *' }}
+        run: ./skills/universal-ui-ux/scripts/research-updates --mode "${{ inputs.mode || 'monthly-research' }}"
+
+      - name: Generate consolidated status report
+        run: ./skills/universal-ui-ux/scripts/generate-report
+
+      - name: Open review PR if source status changed (never auto-merge)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            BRANCH="chore/ui-ux-source-check-$(date -u +%Y%m%d)"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -b "$BRANCH"
+            git add skills/universal-ui-ux/sources/
+            git commit -m "chore(universal-ui-ux): scheduled source check $(date -u +%Y-%m-%d)"
+            git push origin "$BRANCH"
+            gh pr create \
+              --title "chore(universal-ui-ux): Source monitoring update $(date -u +%Y-%m-%d)" \
+              --body "Automated read-only upstream source verification. Review diffs carefully before merging; core principles are never auto-merged." \
+              --base main \
+              --head "$BRANCH"
+          else
+            echo "No upstream metadata changes detected."
+          fi

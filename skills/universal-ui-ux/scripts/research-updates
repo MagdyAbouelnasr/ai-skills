@@ -1,0 +1,63 @@
+#!/usr/bin/env node
+/**
+ * Generates a structured human-review research update proposal comparing the latest
+ * source monitor snapshot against sources/registry.yaml.
+ * NEVER auto-modifies core references or SKILL.md without human review.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const skillRoot = path.resolve(__dirname, '..');
+
+const args = process.argv.slice(2);
+const modeIdx = args.indexOf('--mode');
+const mode = modeIdx !== -1 ? args[modeIdx + 1] : 'monthly-research';
+const today = new Date().toISOString().slice(0, 10);
+
+const cacheFile = path.join(skillRoot, 'sources/.cache/last-check.json');
+const lastCheck = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : null;
+
+const lines = [
+  `# Proposed UI/UX Research Update (${today} · ${mode})`,
+  '',
+  '> Automated draft for **human review only**. Never auto-merge changes to core principles, WCAG floors, or the Decision Hierarchy.',
+  '',
+  '## 1. Upstream Source Monitor Snapshot',
+];
+
+if (!lastCheck) {
+  lines.push('- No cached `sources/.cache/last-check.json` found. Run `./scripts/check-sources --write-report` first.');
+} else {
+  lines.push(`- Checked at: \`${lastCheck.checked_at}\``);
+  lines.push(`- Total registered sources: \`${lastCheck.total_sources}\``);
+  lines.push(`- Healthy automated checks: \`${lastCheck.ok}\``);
+  lines.push(`- Manual-review / paywalled sources: \`${lastCheck.manual_review}\``);
+  lines.push(`- Warnings / Errors requiring triage: \`${lastCheck.warnings_or_errors}\``);
+
+  const flagged = lastCheck.results.filter((r) => !['OK', 'MANUAL_REVIEW_REQUIRED', 'SKIPPED_BY_LIMIT'].includes(r.status));
+  if (flagged.length) {
+    lines.push('', '### Flagged Sources');
+    for (const f of flagged) {
+      lines.push(`- \`${f.id}\`: **${f.status}** (${f.error || f.url || 'inspect upstream'})`);
+    }
+  }
+}
+
+lines.push(
+  '',
+  '## 2. Review Checklist Before Updating Skill Files',
+  '- [ ] Check W3C WCAG / WAI-ARIA APG for any new criteria or errata.',
+  '- [ ] Check Google `web.dev` for Core Web Vitals threshold or metric updates.',
+  '- [ ] Check Baseline browser support for View Transitions, CSS Anchor Positioning, Container Queries, and Popover API.',
+  '- [ ] Review newly archived design systems or AI design skill repositories.',
+  '- [ ] Run `./scripts/validate-skill` and bump `VERSION` + `CHANGELOG.md` after human approval.',
+  '',
+);
+
+const outDir = path.join(skillRoot, 'sources/.cache');
+fs.mkdirSync(outDir, { recursive: true });
+const outPath = path.join(outDir, `proposal-${today}.md`);
+fs.writeFileSync(outPath, lines.join('\n'));
+console.log(`Generated review proposal at: ${outPath}`);

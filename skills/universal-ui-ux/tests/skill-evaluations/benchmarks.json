@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "benchmarks": [
+    {
+      "id": "bench-portfolio",
+      "profile": "portfolio",
+      "title": "Senior Engineer Responsive Portfolio",
+      "prompt": "Build a clean, light-editorial personal portfolio page for a Senior Frontend Engineer with a hero section, 3 case-study cards, experience timeline, and contact section. Must be mobile-first and accessible across 320px to 1920px.",
+      "automated_checks": ["viewport-fit-cover", "no-user-scalable-no", "single-h1", "semantic-landmarks", "focus-visible", "reduced-motion", "dvh-shell", "no-overflow-320-1920", "touch-targets-44px"]
+    },
+    {
+      "id": "bench-marketplace",
+      "profile": "marketplace",
+      "title": "Bilingual Arabic/English Marketplace Listing & Filter Flow",
+      "prompt": "Build a bilingual (EN/AR with live RTL/LTR toggle) property/equipment rental marketplace search screen with search bar, filter bottom sheet on mobile, listing cards with trust signals, and empty/error states.",
+      "automated_checks": ["viewport-fit-cover", "rtl-logical-css", "bdi-numbers", "semantic-landmarks", "focus-visible", "reduced-motion", "five-async-states", "touch-targets-44px"]
+    },
+    {
+      "id": "bench-saas-dashboard",
+      "profile": "saas",
+      "title": "Calm SaaS Operations Dashboard",
+      "prompt": "Build a SaaS operations overview with 4 KPI cards (tabular numbers), a filterable sortable data table that adapts cleanly on 375px mobile, a Cmd+K command palette trigger, and isolated widget error/loading states.",
+      "automated_checks": ["tabular-nums", "semantic-table-or-cards", "focus-visible", "reduced-motion", "five-async-states", "keyboard-escape-dialog", "no-overflow-320-1920"]
+    },
+    {
+      "id": "bench-mobile-booking",
+      "profile": "mobile-app",
+      "title": "Mobile-First Service Booking & Checkout Flow",
+      "prompt": "Build a 3-step mobile booking flow (select date/slot, guest contact details with single Full Name and tel input, transparent total price summary + confirmation) optimized for one-handed 375x812 usage.",
+      "automated_checks": ["viewport-fit-cover", "single-name-input", "proper-inputmode", "persistent-labels", "touch-targets-44px", "safe-area-insets", "focus-visible"]
+    },
+    {
+      "id": "bench-landing-page",
+      "profile": "landing-page",
+      "title": "Distinct Brand Product Landing Page",
+      "prompt": "Build a fast product landing page for an industrial solar analytics platform using warm stone and deep forest green tones (avoiding generic purple/dark glassmorphism), with pricing table, accessible FAQ, and LCP-ready hero.",
+      "automated_checks": ["viewport-fit-cover", "single-h1", "explicit-img-dimensions", "focus-visible", "reduced-motion", "semantic-landmarks", "no-overflow-320-1920"]
+    }
+  ]
+}

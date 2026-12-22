@@ -1,0 +1,647 @@
+# Universal UI/UX Design Engineering — Authoritative Source Registry
+# Verified Date: 2026-12-22
+# Policy: Never invent metrics. Distinguish measured GitHub API values from manual-review sources.
+schema_version: "1.0"
+last_full_audit: "2026-12-22"
+
+sources:
+  # --- Web Standards & Accessibility ---
+  - id: w3c-wcag-22
+    name: "W3C WCAG 2.2 Recommendation"
+    url: "https://www.w3.org/TR/WCAG22/"
+    category: "standards"
+    authority: "primary-standard"
+    license: "W3C Document License"
+    last_checked: "2026-12-22"
+    last_modified: "2024-12-12"
+    version_or_commit: "WCAG 2.2"
+    checksum: "manual-html-standard"
+    skill_sections: ["references/accessibility.md", "checklists/accessibility.md", "references/mobile-ux.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: w3c-aria-apg
+    name: "WAI-ARIA Authoring Practices Guide (APG)"
+    url: "https://www.w3.org/WAI/ARIA/apg/"
+    category: "standards"
+    authority: "primary-standard"
+    license: "W3C Software and Document License"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-html-standard"
+    skill_sections: ["references/accessibility.md", "references/interaction-patterns.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: web-dev-cwv
+    name: "web.dev Core Web Vitals"
+    url: "https://web.dev/articles/vitals"
+    category: "performance"
+    authority: "primary-vendor"
+    license: "CC-BY-4.0 / Apache-2.0"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "LCP<=2.5s / INP<=200ms / CLS<=0.1"
+    checksum: "manual-html-standard"
+    skill_sections: ["references/performance.md", "checklists/performance.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: mdn-web-docs
+    name: "MDN Web Docs (CSS, HTML, View Transitions, ARIA)"
+    url: "https://developer.mozilla.org/en-US/docs/Web"
+    category: "platform-docs"
+    authority: "primary-reference"
+    license: "CC-BY-SA-2.5"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-html-standard"
+    skill_sections: ["references/responsive-design.md", "references/motion.md", "frameworks/native-web.md"]
+    update_frequency: "weekly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: axe-core
+    name: "Deque axe-core"
+    url: "https://github.com/dequelabs/axe-core"
+    github_repo: "dequelabs/axe-core"
+    category: "accessibility-tooling"
+    authority: "industry-standard"
+    license: "MPL-2.0"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-21T16:58:06Z"
+    version_or_commit: "active-main"
+    measured_stars: 8059
+    measured_forks: 1042
+    checksum: "github-api-tracked"
+    skill_sections: ["references/accessibility.md", "tests/accessibility/"]
+    update_frequency: "weekly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  # --- UX Research & Design Engineering ---
+  - id: nngroup
+    name: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/"
+    category: "ux-research"
+    authority: "primary-research"
+    license: "All Rights Reserved (reference-only)"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/ux-laws.md", "references/cognitive-psychology.md", "references/interaction-patterns.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: baymard-institute
+    name: "Baymard Institute E-Commerce & Mobile UX Research"
+    url: "https://baymard.com/"
+    category: "ux-research"
+    authority: "primary-research"
+    license: "Commercial / Public Summaries (paywalled full reports)"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "2025-2026-benchmarks"
+    checksum: "manual-review-paywalled"
+    skill_sections: ["references/mobile-ux.md", "profiles/ecommerce.md", "profiles/marketplace.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "manual-review"
+
+  - id: laws-of-ux
+    name: "Laws of UX (Jon Yablonski)"
+    url: "https://lawsofux.com/"
+    category: "ux-heuristics"
+    authority: "curated-synthesis"
+    license: "CC-BY-NC-SA-4.0"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/ux-laws.md", "references/cognitive-psychology.md"]
+    update_frequency: "quarterly"
+    confidence: "medium-high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: emil-kowalski
+    name: "Emil Kowalski — Design Engineering & animations.dev"
+    url: "https://emilkowal.ski/"
+    category: "motion-design-engineering"
+    authority: "practitioner-authority"
+    license: "Commercial Course (animations.dev) / Public Essays"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/motion.md", "checklists/motion.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: josh-comeau
+    name: "Josh W. Comeau — CSS & Interactive Craft"
+    url: "https://www.joshwcomeau.com/"
+    category: "design-engineering"
+    authority: "practitioner-authority"
+    license: "Public Articles / Paid Courses"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/motion.md", "references/visual-design.md", "references/responsive-design.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: rauno-freiberg
+    name: "Rauno Freiberg — Interaction Craft"
+    url: "https://rauno.me/"
+    category: "motion-design-engineering"
+    authority: "practitioner-authority"
+    license: "Public Essays"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/motion.md", "references/interaction-patterns.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  # --- AI Design Skills & Agent Specs ---
+  - id: agentskills-spec
+    name: "Agent Skills Open Specification"
+    url: "https://github.com/agentskills/agentskills"
+    github_repo: "agentskills/agentskills"
+    category: "ai-skills-spec"
+    authority: "open-spec"
+    license: "Apache-2.0"
+    last_checked: "2026-12-22"
+    last_modified: "2026-11-04T19:47:27Z"
+    version_or_commit: "83021e2be457"
+    measured_stars: 28356
+    measured_forks: 2128
+    checksum: "github-api-tracked"
+    skill_sections: ["SKILL.md", "integrations/"]
+    update_frequency: "weekly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: anthropics-skills
+    name: "Anthropic Official Skills Repository"
+    url: "https://github.com/anthropics/skills"
+    github_repo: "anthropics/skills"
+    category: "ai-design-skill"
+    authority: "primary-vendor"
+    license: "Custom / Mixed (see repo)"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T17:26:00Z"
+    version_or_commit: "c82f95bc9d46"
+    measured_stars: 210860
+    measured_forks: 24611
+    checksum: "github-api-tracked"
+    skill_sections: ["sources/evidence.md", "integrations/claude-code.md"]
+    update_frequency: "weekly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: emilkowalski-skills
+    name: "Emil Kowalski Design & Animation Skills"
+    url: "https://github.com/emilkowalski/skills"
+    github_repo: "emilkowalski/skills"
+    category: "ai-design-skill"
+    authority: "practitioner-authority"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-17T15:15:45Z"
+    version_or_commit: "82d613b20ae1"
+    measured_stars: 67412
+    measured_forks: 4110
+    checksum: "github-api-tracked"
+    skill_sections: ["sources/evidence.md", "references/motion.md"]
+    update_frequency: "weekly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: vercel-agent-skills
+    name: "Vercel Official Agent Skills"
+    url: "https://github.com/vercel-labs/agent-skills"
+    github_repo: "vercel-labs/agent-skills"
+    category: "ai-design-skill"
+    authority: "primary-vendor"
+    license: "Check repo (no SPDX detected via API)"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-11T12:34:38Z"
+    version_or_commit: "18e8440f8e9e"
+    measured_stars: 36229
+    measured_forks: 3187
+    checksum: "github-api-tracked"
+    skill_sections: ["sources/evidence.md", "frameworks/nextjs.md"]
+    update_frequency: "weekly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: vercel-web-interface-guidelines
+    name: "Vercel Web Interface Guidelines"
+    url: "https://github.com/vercel-labs/web-interface-guidelines"
+    github_repo: "vercel-labs/web-interface-guidelines"
+    category: "ai-design-skill"
+    authority: "primary-vendor"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-10-05T20:49:17Z"
+    version_or_commit: "active-main"
+    measured_stars: 1515
+    measured_forks: 101
+    checksum: "github-api-tracked"
+    skill_sections: ["sources/evidence.md", "checklists/release.md"]
+    update_frequency: "weekly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: ui-ux-pro-max-skill
+    name: "UI/UX Pro Max Skill (nextlevelbuilder)"
+    url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    github_repo: "nextlevelbuilder/ui-ux-pro-max-skill"
+    category: "ai-design-skill"
+    authority: "community-popular"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T19:04:43Z"
+    version_or_commit: "9e49c6c9fe95"
+    measured_stars: 167111
+    measured_forks: 17488
+    checksum: "github-api-tracked"
+    skill_sections: ["sources/evidence.md"]
+    update_frequency: "weekly"
+    confidence: "medium"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: screenshot-to-code
+    name: "screenshot-to-code (abi)"
+    url: "https://github.com/abi/screenshot-to-code"
+    github_repo: "abi/screenshot-to-code"
+    category: "image-to-code"
+    authority: "community-popular"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-11-15T15:07:36Z"
+    version_or_commit: "active-main"
+    measured_stars: 81898
+    measured_forks: 10008
+    checksum: "github-api-tracked"
+    skill_sections: ["sources/evidence.md", "workflows/image-to-code.md"]
+    update_frequency: "monthly"
+    confidence: "medium"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: figma-mcp-guide
+    name: "Figma MCP Server Guide"
+    url: "https://github.com/figma/mcp-server-guide"
+    github_repo: "figma/mcp-server-guide"
+    category: "design-to-code"
+    authority: "primary-vendor"
+    license: "Check repo"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-17T19:42:08Z"
+    version_or_commit: "active-main"
+    measured_stars: 2651
+    measured_forks: 253
+    checksum: "github-api-tracked"
+    skill_sections: ["sources/evidence.md", "workflows/design-extraction.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  # --- Production Design Systems ---
+  - id: shadcn-ui
+    name: "shadcn/ui"
+    url: "https://github.com/shadcn-ui/ui"
+    github_repo: "shadcn-ui/ui"
+    category: "design-system"
+    authority: "production-ecosystem"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-19T08:16:40Z"
+    version_or_commit: "active-main"
+    measured_stars: 131332
+    measured_forks: 11137
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md", "frameworks/react.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: tailwindcss
+    name: "Tailwind CSS"
+    url: "https://github.com/tailwindlabs/tailwindcss"
+    github_repo: "tailwindlabs/tailwindcss"
+    category: "styling-system"
+    authority: "production-ecosystem"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-09T17:44:28Z"
+    version_or_commit: "v4-active"
+    measured_stars: 99279
+    measured_forks: 5773
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md", "references/responsive-design.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: fluent-ui
+    name: "Microsoft Fluent UI"
+    url: "https://github.com/microsoft/fluentui"
+    github_repo: "microsoft/fluentui"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "MIT (see repo LICENSE)"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T09:02:44Z"
+    version_or_commit: "Fluent-2"
+    measured_stars: 20476
+    measured_forks: 2987
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: radix-primitives
+    name: "Radix UI Primitives"
+    url: "https://github.com/radix-ui/primitives"
+    github_repo: "radix-ui/primitives"
+    category: "headless-primitives"
+    authority: "production-ecosystem"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T18:10:06Z"
+    version_or_commit: "active-main"
+    measured_stars: 19854
+    measured_forks: 1392
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md", "frameworks/react.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: adobe-react-spectrum
+    name: "Adobe React Spectrum / React Aria"
+    url: "https://github.com/adobe/react-spectrum"
+    github_repo: "adobe/react-spectrum"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "Apache-2.0"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T19:31:06Z"
+    version_or_commit: "active-main"
+    measured_stars: 16165
+    measured_forks: 1703
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md", "references/accessibility.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: base-ui
+    name: "Base UI (MUI / Radix / Floating UI creators)"
+    url: "https://github.com/mui/base-ui"
+    github_repo: "mui/base-ui"
+    category: "headless-primitives"
+    authority: "production-ecosystem"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T17:14:21Z"
+    version_or_commit: "active-main"
+    measured_stars: 11710
+    measured_forks: 686
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md", "frameworks/react.md"]
+    update_frequency: "monthly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: material-web
+    name: "Google Material Design 3 Web"
+    url: "https://github.com/material-components/material-web"
+    github_repo: "material-components/material-web"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "Apache-2.0"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-18T05:42:57Z"
+    version_or_commit: "M3"
+    measured_stars: 11562
+    measured_forks: 1183
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: ibm-carbon
+    name: "IBM Carbon Design System"
+    url: "https://github.com/carbon-design-system/carbon"
+    github_repo: "carbon-design-system/carbon"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "Apache-2.0"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T15:05:04Z"
+    version_or_commit: "v11-active"
+    measured_stars: 9714
+    measured_forks: 2343
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md", "profiles/enterprise.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: shopify-polaris-react-archive
+    name: "Shopify Polaris React (Archived — Migrated to Polaris Web Components)"
+    url: "https://github.com/Shopify/polaris-react-archive"
+    github_repo: "Shopify/polaris-react-archive"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "Custom"
+    last_checked: "2026-12-22"
+    last_modified: "2026-09-11T19:54:08Z"
+    version_or_commit: "archived"
+    measured_stars: 6143
+    measured_forks: 1242
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "archived-deprecated"
+    monitor_mode: "manual-review"
+
+  - id: github-primer
+    name: "GitHub Primer React"
+    url: "https://github.com/primer/react"
+    github_repo: "primer/react"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-22T19:08:41Z"
+    version_or_commit: "active-main"
+    measured_stars: 3959
+    measured_forks: 756
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: govuk-frontend
+    name: "GOV.UK Design System / Frontend"
+    url: "https://github.com/alphagov/govuk-frontend"
+    github_repo: "alphagov/govuk-frontend"
+    category: "design-system"
+    authority: "public-sector-gold-standard"
+    license: "MIT"
+    last_checked: "2026-12-22"
+    last_modified: "2026-12-21T18:31:50Z"
+    version_or_commit: "active-main"
+    measured_stars: 1493
+    measured_forks: 385
+    checksum: "github-api-tracked"
+    skill_sections: ["references/design-systems.md", "references/accessibility.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "github-api"
+
+  - id: apple-hig
+    name: "Apple Human Interface Guidelines"
+    url: "https://developer.apple.com/design/human-interface-guidelines/"
+    category: "platform-guidelines"
+    authority: "primary-vendor"
+    license: "All Rights Reserved"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/design-systems.md", "references/mobile-ux.md", "frameworks/mobile.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "manual-review"
+
+  - id: vercel-geist
+    name: "Vercel Geist Design System"
+    url: "https://vercel.com/geist/introduction"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "Proprietary Docs / Geist Font OFL"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/design-systems.md", "references/typography.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  - id: atlassian-ds
+    name: "Atlassian Design System"
+    url: "https://atlassian.design/"
+    category: "design-system"
+    authority: "primary-vendor"
+    license: "Apache-2.0 (selected packages)"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "living"
+    checksum: "manual-review"
+    skill_sections: ["references/design-systems.md", "profiles/saas.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "http-head"
+
+  # --- Pattern Libraries (Manual Review / Paid Access Disclosed) ---
+  - id: mobbin
+    name: "Mobbin"
+    url: "https://mobbin.com/"
+    category: "pattern-library"
+    authority: "production-ui-archive"
+    license: "Commercial SaaS (Freemium / Paid Pro)"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "SaaS"
+    checksum: "manual-review-paywalled"
+    skill_sections: ["sources/evidence.md", "profiles/mobile-app.md", "profiles/saas.md"]
+    update_frequency: "quarterly"
+    confidence: "high"
+    deprecation_status: "active"
+    monitor_mode: "manual-review"
+
+  - id: refero
+    name: "Refero Design"
+    url: "https://refero.design/"
+    category: "pattern-library"
+    authority: "production-ui-archive"
+    license: "Commercial (Freemium / Paid)"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "SaaS"
+    checksum: "manual-review-paywalled"
+    skill_sections: ["sources/evidence.md"]
+    update_frequency: "quarterly"
+    confidence: "medium-high"
+    deprecation_status: "active"
+    monitor_mode: "manual-review"
+
+  - id: pageflows
+    name: "Page Flows"
+    url: "https://pageflows.com/"
+    category: "pattern-library"
+    authority: "production-flow-videos"
+    license: "Commercial Subscription"
+    last_checked: "2026-12-22"
+    last_modified: "unknown"
+    version_or_commit: "SaaS"
+    checksum: "manual-review-paywalled"
+    skill_sections: ["sources/evidence.md"]
+    update_frequency: "quarterly"
+    confidence: "medium-high"
+    deprecation_status: "active"
+    monitor_mode: "manual-review"

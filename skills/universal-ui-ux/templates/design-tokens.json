@@ -1,0 +1,81 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Universal UI/UX Design Engineering baseline W3C DTCG-compatible semantic & motion tokens. Override colour and typography tokens per project via .agents/design-context.md — never impose identical brand aesthetics across unrelated products.",
+  "color": {
+    "neutral": {
+      "canvas": { "$value": "#f8f8f6", "$type": "color", "$description": "Default light canvas background (override per brand)" },
+      "surface": { "$value": "#ffffff", "$type": "color", "$description": "Elevated card/panel surface" },
+      "surfaceMuted": { "$value": "#eeece6", "$type": "color", "$description": "Subtle recessed or secondary surface" },
+      "border": { "$value": "#e2dfd7", "$type": "color", "$description": "Default 1px structural hairline" },
+      "borderStrong": { "$value": "#c8c2b4", "$type": "color", "$description": "Interactive control border (>= 3:1 target on focus/hover)" },
+      "inkPrimary": { "$value": "#141518", "$type": "color", "$description": "Primary high-contrast text (> 15:1 on light canvas)" },
+      "inkSecondary": { "$value": "#4b5260", "$type": "color", "$description": "Secondary supporting text (> 7:1 on light canvas)" },
+      "inkMuted": { "$value": "#525967", "$type": "color", "$description": "Metadata/captions (>= 5.9:1 on #f8f8f6 and #ffffff)" }
+    },
+    "semantic": {
+      "accent": { "$value": "#0f766e", "$type": "color", "$description": "Default WCAG AA contrast-safe brand accent (>= 5.1:1 on light surfaces)" },
+      "accentHover": { "$value": "#0b5e58", "$type": "color" },
+      "accentSoft": { "$value": "#e6f4f2", "$type": "color" },
+      "success": { "$value": "#15803d", "$type": "color", "$description": "WCAG AA text-safe success ink" },
+      "warning": { "$value": "#b45309", "$type": "color", "$description": "WCAG AA text-safe warning ink" },
+      "danger": { "$value": "#b91c1c", "$type": "color", "$description": "WCAG AA text-safe error/destructive ink" },
+      "info": { "$value": "#1d4ed8", "$type": "color", "$description": "WCAG AA text-safe informational ink" }
+    }
+  },
+  "spacing": {
+    "1": { "$value": "4px", "$type": "dimension" },
+    "2": { "$value": "8px", "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "5": { "$value": "20px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" },
+    "10": { "$value": "40px", "$type": "dimension" },
+    "11": { "$value": "44px", "$type": "dimension", "$description": "Minimum recommended touch target dimension (Apple HIG / WCAG 2.5.5)" },
+    "12": { "$value": "48px", "$type": "dimension", "$description": "Material 3 touch target dimension" },
+    "16": { "$value": "64px", "$type": "dimension" }
+  },
+  "radius": {
+    "sm": { "$value": "6px", "$type": "dimension" },
+    "md": { "$value": "8px", "$type": "dimension" },
+    "lg": { "$value": "12px", "$type": "dimension" },
+    "xl": { "$value": "16px", "$type": "dimension" },
+    "pill": { "$value": "9999px", "$type": "dimension" }
+  },
+  "typography": {
+    "measureMax": { "$value": "68ch", "$type": "dimension", "$description": "Optimal prose line length" },
+    "lineHeight": {
+      "tight": { "$value": 1.12, "$type": "number" },
+      "snug": { "$value": 1.35, "$type": "number" },
+      "bodyLatin": { "$value": 1.6, "$type": "number" },
+      "bodyArabic": { "$value": 1.75, "$type": "number", "$description": "Extra vertical breathing room for Arabic glyphs/diacritics" }
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": { "$value": "0ms", "$type": "duration", "$description": "Reduced-motion fallback" },
+      "micro": { "$value": "140ms", "$type": "duration", "$description": "Press feedback, hover colour, icon crossfade" },
+      "standard": { "$value": "200ms", "$type": "duration", "$description": "Popovers, dropdowns, tooltips, tab indicators" },
+      "surface": { "$value": "260ms", "$type": "duration", "$description": "Drawers, bottom sheets, dialogs" },
+      "exit": { "$value": "160ms", "$type": "duration", "$description": "Exit transitions run ~20–30% faster than enter" }
+    },
+    "easing": {
+      "outSnappy": { "$value": [0.25, 1, 0.5, 1], "$type": "cubicBezier", "$description": "Primary ease-out for entering/responding UI" },
+      "outSmooth": { "$value": [0.22, 1, 0.36, 1], "$type": "cubicBezier", "$description": "Standard UI state & disclosure easing" },
+      "sheet": { "$value": [0.32, 0.72, 0, 1], "$type": "cubicBezier", "$description": "iOS-like sheet & drawer deceleration" },
+      "inOut": { "$value": [0.4, 0, 0.2, 1], "$type": "cubicBezier", "$description": "On-screen positional layout shifts only" }
+    },
+    "spring": {
+      "snappy": {
+        "$type": "object",
+        "$value": { "stiffness": 420, "damping": 32, "mass": 1 },
+        "$description": "Interruptible drawers, toggles, swipe-to-dismiss"
+      },
+      "gentle": {
+        "$type": "object",
+        "$value": { "stiffness": 260, "damping": 28, "mass": 1 },
+        "$description": "Shared layout expansions and card reflows"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "description": "Mandatory responsive verification matrix (11 required CSS pixel widths + 2 mobile landscape orientations)",
+  "viewports": [
+    { "name": "mobile-320", "width": 320, "height": 568, "category": "compact-mobile" },
+    { "name": "mobile-360", "width": 360, "height": 800, "category": "compact-mobile" },
+    { "name": "mobile-375", "width": 375, "height": 812, "category": "mobile" },
+    { "name": "mobile-390", "width": 390, "height": 844, "category": "mobile" },
+    { "name": "mobile-414", "width": 414, "height": 896, "category": "large-mobile" },
+    { "name": "mobile-430", "width": 430, "height": 932, "category": "large-mobile" },
+    { "name": "mobile-landscape-667", "width": 667, "height": 375, "category": "mobile-landscape" },
+    { "name": "mobile-landscape-844", "width": 844, "height": 390, "category": "mobile-landscape" },
+    { "name": "tablet-768", "width": 768, "height": 1024, "category": "tablet-portrait" },
+    { "name": "tablet-1024", "width": 1024, "height": 768, "category": "tablet-landscape" },
+    { "name": "desktop-1280", "width": 1280, "height": 800, "category": "desktop" },
+    { "name": "desktop-1440", "width": 1440, "height": 900, "category": "desktop" },
+    { "name": "desktop-1920", "width": 1920, "height": 1080, "category": "wide-desktop" }
+  ]
+}
