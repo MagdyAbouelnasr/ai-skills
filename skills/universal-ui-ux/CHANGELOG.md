@@ -12,7 +12,7 @@ This skill follows [Semantic Versioning](https://semver.org/):
 - `references/creative-web.md`: 3D, scroll stories, play and page transitions, with fallbacks and proof.
 - `references/skill-stack.md`: how to combine this skill with other design skills.
 - `workflows/visual-preview.md`: show and approve visual options before building.
-- `frameworks/astro.md` and `profiles/client-services.md`.
+- `frameworks/astro.md` (including release checks) and `profiles/client-services.md`.
 
 ### Changed
 - `SKILL.md` routes to the new modules.

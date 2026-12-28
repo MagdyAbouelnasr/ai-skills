@@ -21,3 +21,11 @@
 
 ## 5. Testing
 - Run browser tests against the built site. `astro preview` listens on `localhost`; use that name rather than `127.0.0.1`.
+
+## 6. Release on an Edge Host
+- For a minute or two during a release, visitors can get new pages with old files missing. Never let a missing file be
+  cached for a year: header rules by path also cover 404 answers. Use a short lifetime, or a rule that excludes errors.
+- Keep plain settings in the repository's deploy config; values typed only in a dashboard can disappear on deploy.
+- "Configured" is not "works": send one real form message in production and see it arrive. Check who runs the domain's
+  mail (its MX records) before changing any email setting.
+- After releasing, wait until repeated requests all return the new version, then check every route in a browser.
