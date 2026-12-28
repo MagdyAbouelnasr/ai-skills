@@ -52,24 +52,27 @@ Read only the files matching your current task:
 - Extracting brand language → `workflows/brand-extraction.md`
 - Translating mockups/screenshots to code → `workflows/image-to-code.md`
 - Reviewing a PR or UI diff → `workflows/design-review.md`
+- Showing visual options for approval before building → `workflows/visual-preview.md`
 
 ### Domain References (`references/`)
 - UX laws vs heuristics & behavioural psychology → `references/ux-laws.md`, `references/cognitive-psychology.md`
 - Mobile-first layouts, grids, viewports, touch UX → `references/responsive-design.md`, `references/mobile-ux.md`
 - Typography, colour, spacing, dark mode, elevation → `references/typography.md`, `references/visual-design.md`
 - Microinteractions, springs, easing, reduced motion → `references/motion.md`
+- 3D, scroll stories, playful brand pages & page transitions → `references/creative-web.md`
 - Perceived speed, async states, Core Web Vitals → `references/performance.md`
 - WCAG 2.2 AA, ARIA, keyboard, focus, contrast → `references/accessibility.md`
 - Command palettes, DnD, forms, tables, dashboards → `references/interaction-patterns.md`
 - Production design systems & brand fidelity → `references/design-systems.md`, `references/brand-identity.md`
 - Arabic typography, RTL/BiDi & localisation → `references/rtl-localisation.md`
 - Current 2026 trends & anti-patterns → `references/trends.md`, `references/anti-patterns.md`
+- Combining this with other installed design skills → `references/skill-stack.md`
 
 ### Stack Guides (`frameworks/`)
-- Prioritize the project's actual stack: `frameworks/angular.md` | `frameworks/react.md` | `frameworks/nextjs.md` | `frameworks/vue.md` | `frameworks/svelte.md` | `frameworks/native-web.md` | `frameworks/mobile.md`
+- Prioritize the project's actual stack: `frameworks/angular.md` | `frameworks/react.md` | `frameworks/nextjs.md` | `frameworks/vue.md` | `frameworks/svelte.md` | `frameworks/astro.md` | `frameworks/native-web.md` | `frameworks/mobile.md`
 
 ### Product Profiles (`profiles/`)
-- `profiles/portfolio.md` | `profiles/marketplace.md` | `profiles/ecommerce.md` | `profiles/saas.md` | `profiles/enterprise.md` | `profiles/mobile-app.md` | `profiles/landing-page.md`
+- `profiles/portfolio.md` | `profiles/marketplace.md` | `profiles/ecommerce.md` | `profiles/saas.md` | `profiles/enterprise.md` | `profiles/mobile-app.md` | `profiles/landing-page.md` | `profiles/client-services.md`
 
 ### Checklists & Templates
 - Checklists: `checklists/mobile.md`, `desktop.md`, `accessibility.md`, `performance.md`, `motion.md`, `release.md`

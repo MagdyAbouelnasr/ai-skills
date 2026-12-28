@@ -6,6 +6,17 @@ This skill follows [Semantic Versioning](https://semver.org/):
 - **MINOR**: New domain references, framework guides, product profiles, workflows, or updated WCAG/CWV standards.
 - **PATCH**: Link updates, source registry refreshes, clarifications, or script bug fixes.
 
+## [1.1.0] - 2026-12-28
+
+### Added
+- `references/creative-web.md`: 3D, scroll stories, play and page transitions, with fallbacks and proof.
+- `references/skill-stack.md`: how to combine this skill with other design skills.
+- `workflows/visual-preview.md`: show and approve visual options before building.
+- `frameworks/astro.md` (including release checks) and `profiles/client-services.md`.
+
+### Changed
+- `SKILL.md` routes to the new modules.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added

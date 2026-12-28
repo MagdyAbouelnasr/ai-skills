@@ -6,7 +6,7 @@ A version-controlled, AI-agnostic repository of reusable engineering and career 
 
 | Skill | Version | Purpose | Path |
 | :--- | :--- | :--- | :--- |
-| **Universal UI/UX Design Engineering** | `1.0.0` | Evidence-based UI/UX design engineering, responsive mobile-first architecture, accessibility (WCAG 2.2 AA), motion engineering, Core Web Vitals, RTL/Arabic localization, and continuous source monitoring. | [`skills/universal-ui-ux/`](skills/universal-ui-ux/SKILL.md) |
+| **Universal UI/UX Design Engineering** | `1.1.0` | Evidence-based UI/UX design engineering, creative web and scroll stories, responsive mobile-first architecture, accessibility (WCAG 2.2 AA), motion engineering, Core Web Vitals, RTL/Arabic localization, and continuous source monitoring. | [`skills/universal-ui-ux/`](skills/universal-ui-ux/SKILL.md) |
 | **LinkedIn Recruiter Audit** | `1.0.0` | Recruiter search ranking and 6-second scanning psychology audit for LinkedIn profiles and resumes. | [`skills/linkedin-recruiter-audit/`](skills/linkedin-recruiter-audit/SKILL.md) |
 
 ## Quick Installation Across AI Agents
