@@ -19,7 +19,7 @@ AI coding agents routinely produce interfaces with broken mobile responsiveness,
 - `references/` — 15 modular domain references (UX laws, psychology, typography, visual design, motion, responsive, mobile UX, a11y, performance, interaction patterns, design systems, brand identity, RTL/Arabic, 2026 trends, anti-patterns)
 - `frameworks/` — 8 stack implementation guides (Angular, React, Next.js, Vue, Svelte, Astro, Native Web, Mobile)
 - `profiles/` — 8 product archetypes (Portfolio, Marketplace, E-commerce, SaaS, Enterprise, Mobile App, Landing Page, Client Services)
-- `workflows/` — 8 repeatable engineering workflows
+- `workflows/` — 9 repeatable engineering workflows
 - `checklists/` — 6 verification checklists
 - `templates/` — Project design context, W3C DTCG design/motion tokens, audit report, and design decision record
 - `integrations/` — Setup guides for Codex, Claude Code, Cursor, Gemini CLI, Antigravity, and generic agents
